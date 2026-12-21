@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дневник привычек — интерфейс для сервера ЛР6</title>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Дневник привычек</h1>
+      <p class="lead">
+        Интерфейс для сервера из лабораторной работы 6. Укажите адрес запущенного
+        сервера — он сохранится в localStorage, и при следующем открытии
+        подключение восстановится автоматически.
+      </p>
+    </header>
+
+    <section class="panel" aria-label="Адрес сервера">
+      <h2>Сервер</h2>
+      <form id="server-form" class="row">
+        <input id="server-url" type="text" size="34"
+               placeholder="http://localhost:8000" autocomplete="off" spellcheck="false">
+        <button type="submit">Подключиться</button>
+        <button type="button" id="clear-server" class="secondary">Забыть сервер</button>
+      </form>
+      <p id="server-status" class="status" role="status"></p>
+    </section>
+
+    <p id="error-box" class="error" role="alert" hidden></p>
+
+    <section class="cards" aria-label="Сводка">
+      <article class="card">
+        <div class="card-value" id="overview-total">—</div>
+        <div class="card-label">Всего привычек</div>
+      </article>
+      <article class="card">
+        <div class="card-value" id="overview-done-today">—</div>
+        <div class="card-label">Сделано сегодня</div>
+      </article>
+      <article class="card">
+        <div class="card-value" id="overview-marks">—</div>
+        <div class="card-label">Всего отметок</div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Мои привычки</h2>
+        <button type="button" id="refresh-habits" class="secondary">Обновить</button>
+      </div>
+      <ul id="habit-list" class="habits"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Новая привычка</h2>
+      <form id="habits-form" class="row">
+        <input id="habit-name" type="text" maxlength="100" placeholder="Название привычки" required>
+        <input id="habit-description" type="text" maxlength="500" placeholder="Описание (необязательно)">
+        <select id="habit-goal">
+          <option value="7">каждый день</option>
+          <option value="5">5 раз в неделю</option>
+          <option value="3">3 раза в неделю</option>
+          <option value="1">1 раз в неделю</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
